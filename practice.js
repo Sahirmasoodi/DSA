@@ -652,56 +652,99 @@ var orangesRotting = function (grid) {
   for (let i = 0; i < m; i++) {
     for (let j = 0; j < n; j++) {
       if (grid[i][j] == 2) {
-        q.push([i, j,0]);
+        q.push([i, j, 0]);
       }
     }
   }
-  let maxMin = 0
+  let maxMin = 0;
   while (q.length) {
-    let [x, y,minutes] = q.shift();
+    let [x, y, minutes] = q.shift();
     if (x < m - 1 && grid[x + 1][y] == 1) {
       grid[x + 1][y] = 2;
-      q.push([x+1,y,minutes+1])
+      q.push([x + 1, y, minutes + 1]);
     }
     if (x > 0 && grid[x - 1][y] == 1) {
       grid[x - 1][y] = 2;
-      q.push([x-1,y,minutes+1])
+      q.push([x - 1, y, minutes + 1]);
     }
     if (y < n - 1 && grid[x][y + 1] == 1) {
       grid[x][y + 1] = 2;
-      q.push([x,y+1,minutes+1])
+      q.push([x, y + 1, minutes + 1]);
     }
     if (y > 0 && grid[x][y - 1] == 1) {
-       grid[x][y - 1] = 2;
-      q.push([x,y-1,minutes+1]) = 2;
+      grid[x][y - 1] = 2;
+      q.push([x, y - 1, minutes + 1]);
     }
-    maxMin = Math.max(maxMin,minutes)
+    maxMin = Math.max(maxMin, minutes);
   }
-  
+
   for (let i = 0; i < m; i++) {
-     for (let j = 0; j < n; j++) {
-     
-       if (grid[i][j]==1) {
-        return -1
-       }
-     }
-    
+    for (let j = 0; j < n; j++) {
+      if (grid[i][j] == 1) {
+        return -1;
+      }
+    }
   }
-  return maxMin
+  return maxMin;
 };
 
-console.log(
-  orangesRotting([[2,1,1],[1,1,0]]),
-);
+// console.log(
+//   orangesRotting([
+//     [2, 1, 1],
+//     [1, 1, 0],
+//   ]),
+// );
+// var mySqrt = function (x) {
+//     if(x==0) return 0
+//     for (let i = 0; i <= x; i++) {
+//         let y = i * i
+//         if (y == x) {
+//             return i
+//         }
+//         if (y > x) {
+//             return i - 1
+//         }
+//     }
+// };
+
 var mySqrt = function (x) {
-    if(x==0) return 0
-    for (let i = 0; i <= x; i++) {
-        let y = i * i
-        if (y == x) {
-            return i
-        }
-        if (y > x) {
-            return i - 1
-        }
+  if (x < 2) return x;
+  let l = 2;
+  let r = Math.floor(x / 2);
+  while (l < r) {
+    console.log(l, "==>", r);
+    let m = Math.floor(l + r / 2);
+    if (m * m == x) return m;
+    else if (m * m > x) r = m - 1;
+    else {
+      l = m + 1;
     }
+  }
+  console.log("left", l);
+
+  return r;
 };
+// console.log(mySqrt(4));
+
+var search = function (nums, target) {
+  let l = 0;
+  let r = nums.length - 1;
+  while (l < r) {
+    let m = Math.floor((l + r) / 2);
+    if (nums[r] > nums[m]) {
+      if (target > nums[m] && target <= nums[r]) {
+        l = m + 1;
+      } else {
+        r = m - 1;
+      }
+    } else {
+      if (target < nums[m] && target >= nums[l]) {
+        r = m - 1;
+      } else {
+        l = m + 1;
+      }
+    }
+  }
+  return l;
+};
+console.log(search([4, 5, 6, 7, 0, 1, 2], 0));
