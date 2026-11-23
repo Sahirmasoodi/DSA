@@ -747,4 +747,61 @@ var search = function (nums, target) {
   }
   return l;
 };
-console.log(search([4, 5, 6, 7, 0, 1, 2], 0));
+// console.log(search([4, 5, 6, 7, 0, 1, 2], 0));
+
+var findPeakElement = function (nums) {
+  let l = 0;
+  let r = nums.length - 1;
+  while (l < r) {
+    let m = Math.floor((l + r) / 2);
+    if (nums[m] > nums[m + 1]) {
+      r = m;
+    } else {
+      l = m + 1;
+    }
+  }
+  return l;
+};
+// console.log(findPeakElement([1,2,3,1]));
+var findMin = function (nums) {
+  let l = 0;
+  let r = nums.length - 1;
+  while (l < r) {
+    let m = Math.floor((l + r) / 2);
+    if (nums[m] > nums[r]) {
+      l = m + 1;
+    } else {
+      r = m;
+    }
+  }
+  return nums[r];
+};
+// console.log(findMin([4, 5, 6, 7, 0, 1, 2]));
+
+var searchRange = function (nums, target) {
+  let ans = [];
+  let l = 0;
+  let r = nums.length - 1;
+  while (l < r) {
+    let m = Math.floor((l + r) / 2);
+    if (nums[m] < target) {
+      l = m + 1;
+    } else {
+      r = m;
+    }
+  }
+  ans.push(r);
+  l = 0;
+  r = nums.length - 1;
+  while (l < r) {
+    let m = Math.ceil((l + r) / 2);
+    if (nums[m] > target) {
+      r = m - 1;
+    } else {
+      l = m;
+    }
+  }
+  ans.push(r);
+  return ans;
+};
+console.log(searchRange([5, 7, 7, 8, 8, 8, 10], 8));
