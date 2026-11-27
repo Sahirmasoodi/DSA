@@ -824,11 +824,85 @@ var singleNonDuplicate = function (nums) {
       } else {
         r = m - 1;
       }
-    }
-    else{
-      return nums[m]
+    } else {
+      return nums[m];
     }
   }
   return nums[l];
 };
-console.log(singleNonDuplicate([1, 1, 2, 3, 3]));
+// console.log(singleNonDuplicate([1, 1, 2, 3, 3]));
+
+var twoSum = function (nums, target) {
+  let map = {};
+
+  for (let i = 0; i < nums.length; i++) {
+    map[nums[i]] = i;
+  }
+  console.log(map);
+
+  for (let i = 0; i < nums.length; i++) {
+    let m = target - nums[i];
+
+    if (map[m] && map[m] !== i) {
+      return [i, map[m]];
+    }
+  }
+  return;
+};
+
+// console.log(twoSum([3, 3], 6));
+var isSubsequence = function (s, t) {
+  let x = 0;
+  let y = 0;
+
+  while (y < t.length) {
+    if (s[x] == t[y]) {
+      x++;
+      y++;
+    } else {
+      y++;
+    }
+  }
+  if (x == s.length) {
+    return true;
+  } else {
+    return false;
+  }
+};
+// console.log(isSubsequence("abcd", "ahbgdc"));
+
+var strStr = function (haystack, needle) {
+  let a = 0;
+  let b = 0;
+  while (a < haystack.length) {
+    if (b == needle.length) {
+      return a - b;
+    } else if (haystack[a] == needle[b]) {
+      a++;
+      b++;
+    } else {
+      b = 0;
+      a++;
+    }
+  }
+  return -1;
+};
+// console.log(strStr("leetcode", "leeto"));
+var maxArea = function (height) {
+  let max = 0;
+  let l = 0;
+  let r = height.length - 1;
+  while (l < r) {
+    let area = (r - l) * Math.min(height[l], height[r]);
+    if (area > max) {
+      max = area;
+    }
+    if (height[l] < height[r]) {
+      l++;
+    } else {
+      r--;
+    }
+  }
+  return max;
+};
+console.log(maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]));
