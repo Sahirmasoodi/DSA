@@ -905,4 +905,56 @@ var maxArea = function (height) {
   }
   return max;
 };
-console.log(maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]));
+// console.log(maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]));
+
+var trap = function (height) {
+  let n = height.length;
+  let maxL = [];
+  maxL[0] = height[0];
+
+  for (let i = 1; i < n; i++) {
+    maxL[i] = Math.max(maxL[i - 1], height[i]);
+  }
+  let maxR = [];
+  maxR[n - 1] = height[n - 1];
+  for (let i = n - 2; i >= 0; i--) {
+    maxR[i] = Math.max(maxR[i + 1], height[i]);
+  }
+
+  let water = 0;
+  for (let i = 0; i < n; i++) {
+    let t = Math.min(maxL[i], maxR[i]) - height[i];
+    water = water + Math.max(t, 0);
+  }
+  return water;
+};
+// console.log(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]));
+
+var lengthOfLongestSubstring = function (s) {
+  let n = s.length;
+  let map = {};
+  let arr = [];
+
+  for (let i = 0; i < n; i++) {
+    console.log(map[s[i]] ? true : false);
+
+    if (!map[s[i]]) {
+      map[s[i]] = s[i];
+    } else {
+      map = {};
+      map[s[i]] = s[i];
+    }
+    arr.push(map);
+  }
+console.log(arr);
+
+  let max = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (Object.keys(arr[i]).length > max) {
+      max = i;
+    }
+  }
+
+  return Object.keys(arr[max]).join("");
+};
+console.log(lengthOfLongestSubstring("1R1T7"));
