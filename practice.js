@@ -932,29 +932,11 @@ var trap = function (height) {
 
 var lengthOfLongestSubstring = function (s) {
   let n = s.length;
-  let map = {};
-  let arr = [];
-
+  let ans = [];
   for (let i = 0; i < n; i++) {
-    console.log(map[s[i]] ? true : false);
-
-    if (!map[s[i]]) {
-      map[s[i]] = s[i];
-    } else {
-      map = {};
-      map[s[i]] = s[i];
-    }
-    arr.push(map);
-  }
-console.log(arr);
-
-  let max = 0;
-  for (let i = 0; i < arr.length; i++) {
-    if (Object.keys(arr[i]).length > max) {
-      max = i;
+    if(!ans.includes(s[i])){
+      
     }
   }
-
-  return Object.keys(arr[max]).join("");
 };
 console.log(lengthOfLongestSubstring("1R1T7"));
