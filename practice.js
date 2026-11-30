@@ -931,12 +931,6 @@ var trap = function (height) {
 // console.log(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]));
 
 var lengthOfLongestSubstring = function (s) {
-  let n = s.length;
-  let ans = [];
-  for (let i = 0; i < n; i++) {
-    if(!ans.includes(s[i])){
-      
-    }
-  }
+  
 };
 console.log(lengthOfLongestSubstring("1R1T7"));
