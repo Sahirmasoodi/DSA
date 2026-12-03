@@ -933,4 +933,4 @@ var trap = function (height) {
 var lengthOfLongestSubstring = function (s) {
   
 };
-console.log(lengthOfLongestSubstring("1R1T7"));
+console.log(lengthOfLongestSubstring("1R1T7"));  
