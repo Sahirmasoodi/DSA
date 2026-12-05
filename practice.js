@@ -951,3 +951,19 @@ function binaryPathSum(root){
     traverse(root, 0);
     return ans;
 }
+var hasPathSum = function (root, targetSum) {
+    if (!root) return false
+    let ans = false
+    function traversal(curr, sum) {
+        let totalSum = curr.val + sum
+        if (!curr.left && !curr.right) {
+            if (totalSum == targetSum) {
+                ans = true
+            }
+        }
+        curr.left && traversal(curr.left, totalSum)
+        curr.right && traversal(curr.right, totalSum)
+    }
+    traversal(root, 0)
+    return ans
+};
