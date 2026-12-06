@@ -965,5 +965,5 @@ var hasPathSum = function (root, targetSum) {
         curr.right && traversal(curr.right, totalSum)
     }
     traversal(root, 0)
-    return ans
+    return ans 
 };
