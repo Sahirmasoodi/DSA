@@ -930,45 +930,62 @@ var trap = function (height) {
 };
 // console.log(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]));
 
-var lengthOfLongestSubstring = function (s) {
-  
-};
-// console.log(lengthOfLongestSubstring("1R1T7"));  
+var lengthOfLongestSubstring = function (s) {};
+// console.log(lengthOfLongestSubstring("1R1T7"));
 
-function binaryPathSum(root){
-  if(!root) return false;
-    let ans = false;
-    let traverse = (curr, currSum) => {
-        let newSum = currSum + curr.val;
-        if(!curr.left && !curr.right) {
-            if(newSum === targetSum) {
-                ans = ans || true;
-            }
-        }
-        curr.left && traverse(curr.left, newSum);
-        curr.right && traverse(curr.right, newSum);
+function binaryPathSum(root) {
+  if (!root) return false;
+  let ans = false;
+  let traverse = (curr, currSum) => {
+    let newSum = currSum + curr.val;
+    if (!curr.left && !curr.right) {
+      if (newSum === targetSum) {
+        ans = ans || true;
+      }
     }
-    traverse(root, 0);
-    return ans;
+    curr.left && traverse(curr.left, newSum);
+    curr.right && traverse(curr.right, newSum);
+  };
+  traverse(root, 0);
+  return ans;
 }
 var hasPathSum = function (root, targetSum) {
-    if (!root) return false
-    let ans = false
-    function traversal(curr, sum) {
-        let totalSum = curr.val + sum
-        if (!curr.left && !curr.right) {
-            if (totalSum == targetSum) {
-                ans = true
-            }
-        }
-        curr.left && traversal(curr.left, totalSum)
-        curr.right && traversal(curr.right, totalSum)
+  if (!root) return false;
+  let ans = false;
+  function traversal(curr, sum) {
+    let totalSum = curr.val + sum;
+    if (!curr.left && !curr.right) {
+      if (totalSum == targetSum) {
+        ans = true;
+      }
     }
-    traversal(root, 0)
-    return ans 
+    curr.left && traversal(curr.left, totalSum);
+    curr.right && traversal(curr.right, totalSum);
+  }
+  traversal(root, 0);
+  return ans;
 };
 
-
-
+var reverseVowels = function (s) {
+    let arr = s.split("")
+    let vowels = "aeiouAEIOU"
+    let a = 0
+    let b = arr.length - 1
+    while (a < b) {
+        while (a < b && !vowels.includes(arr[a])) {
+            a++
+        }
+        while (a < b && !vowels.includes(arr[b])) {
+            b--
+        }
+        let temp = arr[a]
+        arr[a] = arr[b]
+        arr[b] = temp
+        a++
+        b--
+    }
+    return arr.join("")
+};
+console.log(reverseVowels("IceCreAm"));
 
 
