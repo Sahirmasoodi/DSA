@@ -981,7 +981,7 @@ var reverseVowels = function (s) {
         let temp = arr[a]
         arr[a] = arr[b]
         arr[b] = temp
-        a++
+        a++ 
         b--
     }
     return arr.join("")
