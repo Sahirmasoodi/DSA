@@ -967,25 +967,33 @@ var hasPathSum = function (root, targetSum) {
 };
 
 var reverseVowels = function (s) {
-    let arr = s.split("")
-    let vowels = "aeiouAEIOU"
-    let a = 0
-    let b = arr.length - 1
-    while (a < b) {
-        while (a < b && !vowels.includes(arr[a])) {
-            a++
-        }
-        while (a < b && !vowels.includes(arr[b])) {
-            b--
-        }
-        let temp = arr[a]
-        arr[a] = arr[b]
-        arr[b] = temp
-        a++ 
-        b--
+  let arr = s.split("");
+  let vowels = "aeiouAEIOU";
+  let a = 0;
+  let b = arr.length - 1;
+  while (a < b) {
+    while (a < b && !vowels.includes(arr[a])) {
+      a++;
     }
-    return arr.join("")
+    while (a < b && !vowels.includes(arr[b])) {
+      b--;
+    }
+    let temp = arr[a];
+    arr[a] = arr[b];
+    arr[b] = temp;
+    a++;
+    b--;
+  }
+  return arr.join("");
 };
-console.log(reverseVowels("IceCreAm"));
+// console.log(reverseVowels("IceCreAm"));
 
-
+function findMissingNumber(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i + 1] - arr[i] > 1) {
+      return arr[i] + 1;
+    }
+ 
+  }
+}
+// console.log(findMissingNumber([1, 2, 3, 5, 6, 7, 8]));
