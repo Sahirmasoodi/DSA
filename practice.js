@@ -996,4 +996,4 @@ function findMissingNumber(arr) {
  
   }
 }
-// console.log(findMissingNumber([1, 2, 3, 5, 6, 7, 8]));
+console.log(findMissingNumber([1, 2, 3, 5, 6, 7, 8]));
