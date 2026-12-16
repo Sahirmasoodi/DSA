@@ -993,7 +993,88 @@ function findMissingNumber(arr) {
     if (arr[i + 1] - arr[i] > 1) {
       return arr[i] + 1;
     }
- 
   }
 }
-console.log(findMissingNumber([1, 2, 3, 5, 6, 7, 8]));
+// console.log(findMissingNumber([1, 2, 3, 5, 6, 7, 8]));
+var lengthOfLongestSubstring = function (s) {
+  let q = [];
+  let max = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (q.includes(s[i])) {
+      let v = "";
+      while (v !== s[i]) {
+        v = q.shift();
+      }
+    }
+    q.push(s[i]);
+    max = Math.max(max, q.length);
+  }
+  return max;
+};
+// console.log(lengthOfLongestSubstring("abcabcbb"));
+
+var findMedianSortedArrays = function (nums1, nums2) {
+  let arr = new Array(nums1.length + nums2.length).fill(0);
+  let x = 0;
+  let a = 0;
+  let b = 0;
+  while (a < nums1.length && b < nums2.length) {
+    if (nums1[a] <= nums2[b]) {
+      arr[x] = nums1[a];
+      a++;
+    } else if (nums1[a] > nums2[b]) {
+      arr[x] = nums2[b];
+      b++;
+    }
+
+    x++;
+  }
+  while (a < nums1.length) {
+    arr[x] = nums1[a];
+    a++;
+    x++;
+  }
+  while (b < nums2.length) {
+    arr[x] = nums2[b];
+    b++;
+    x++;
+  }
+  console.log(arr);
+
+  let ans = arr.length / 2;
+  if (Number.isInteger(ans)) {
+    return (arr[ans] + arr[ans - 1]) / 2;
+  } else {
+    return arr[Math.floor(ans)];
+  }
+};
+// console.log(findMedianSortedArrays([1, 2, 3, 6, 7, 8], [2, 3, 4]));
+function primeNumbers(a, b) {
+  if (a > b || a < 0 || b < 0) return "Provide valid input";
+
+  let ans = [];
+
+  for (let i = a; i <= b; i++) {
+    if (i < 2) continue;
+
+    let isPrime = true;
+
+    for (let j = 2; j <= Math.sqrt(i); j++) {
+      if (i % j === 0) {
+        isPrime = false;
+        break;
+      }
+    }
+
+    if (isPrime) {
+      ans.push(i);
+    }
+  }
+
+  return ans.join(",");
+}
+
+console.log(primeNumbers(2, 15));
+
+
+
