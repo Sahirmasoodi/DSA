@@ -1074,7 +1074,24 @@ function primeNumbers(a, b) {
   return ans.join(",");
 }
 
-console.log(primeNumbers(2, 15));
+// console.log(primeNumbers(2, 15));
 
+var lastStoneWeight = function (stones) {
+  stones.sort((a, b) => b - a);
+  while (stones.length > 1) {
+    console.log(stones);
 
+    let x = stones[0] - stones[1];
+    console.log(x);
 
+    stones.shift();
+    stones.shift();
+    if (x > 0) {
+      stones.push(x);
+      stones.sort((a, b) => b - a);
+    }
+  }
+
+  return stones[0];
+};
+console.log(lastStoneWeight([1, 3]));
