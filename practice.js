@@ -1094,4 +1094,124 @@ var lastStoneWeight = function (stones) {
 
   return stones[0];
 };
-console.log(lastStoneWeight([1, 3]));
+// console.log(lastStoneWeight([1, 3]));
+
+var kthSmallest = function (matrix, k) {
+  let arr = [];
+  for (let i = 0; i < matrix.length; i++) {
+    arr = [...arr, ...matrix[i]];
+  }
+  console.log(arr);
+  return arr[k - 1];
+};
+
+// console.log(
+//   kthSmallest(
+//     [
+//       [1, 5, 9],
+//       [10, 11, 13],
+//       [12, 13, 15],
+//     ],
+//     8,
+//   ),
+// );
+
+var minAbsoluteDifference = function (nums) {
+  let lastOne = -1;
+  let lastTwo = -1;
+  let minDiff = Infinity;
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] == 1) {
+      if (lastTwo !== -1) {
+        minDiff = Math.min(minDiff, i - lastTwo);
+      }
+      lastOne = i;
+    } else if (nums[i] == 2) {
+      if (lastOne !== -1) {
+        minDiff = Math.min(minDiff, i - lastOne);
+      }
+      lastTwo = i;
+    }
+  }
+  return minDiff;
+};
+// console.log(minAbsoluteDifference([1, 0, 0, 2, 0, 1]));
+
+var minDistinctFreqPair = function (nums) {
+  let map = {};
+  let x = Infinity;
+  for (let i = 0; i < nums.length; i++) {
+    map[nums[i]] = map[nums[i]] ? map[nums[i]] + 1 : 1;
+    x = Math.min(nums[i], x);
+  }
+  let ans = [-1, -1];
+  for (const key in map) {
+    if (key > x && map[key] !== map[x]) {
+      ans[0] = x;
+      ans[1] = Number(key);
+      break;
+    }
+  }
+  return ans;
+};
+// console.log(minDistinctFreqPair([1, 1, 2, 2, 3, 4]));
+
+var toggleLightBulbs = function (bulbs) {
+  // let arr = [];
+  // for (let i = 0; i < bulbs.length; i++) {
+  //   if (arr.includes(bulbs[i])) {
+  //     arr = arr.filter((a) => a !== bulbs[i]);
+  //   } else {
+  //     arr.push(bulbs[i]);
+  //   }
+  // }
+  // return arr.sort((a, b) => a - b);
+  let set = new Set();
+  for (let i = 0; i < bulbs.length; i++) {
+    if (set.has(bulbs[i])) {
+      set.delete(bulbs[i]);
+    } else {
+      set.add(bulbs[i]);
+    }
+  }
+  return set
+    .keys()
+    .toArray()
+    .sort((a, b) => a - b);
+};
+// console.log(toggleLightBulbs([10, 30, 20, 10]));
+
+// console.log(Math.round(15 / 10) * 10);
+// console.log(15/10);
+
+var accountBalanceAfterPurchase = function (purchaseAmount) {
+  let remainder = purchaseAmount % 10;
+  if (remainder >= 5) {
+    purchaseAmount = purchaseAmount + 10 - remainder;
+  } else {
+    purchaseAmount = purchaseAmount - remainder;
+  }
+  return purchaseAmount;
+};
+// console.log(accountBalanceAfterPurchase(14));
+
+var finalString = function (s) {
+  let ans = [];
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] == "i") {
+      let a = 0;
+      let b = ans.length-1;
+      while (a < b) {
+        let temp = ans[a];
+        ans[a] = ans[b];
+        ans[b] = temp;
+        a++;
+        b--;
+      }
+    } else {
+      ans.push(s[i]);
+    }
+  }
+  return ans.join("");
+};
+console.log(finalString("string"));
