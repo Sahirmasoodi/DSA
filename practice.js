@@ -1200,7 +1200,7 @@ var finalString = function (s) {
   for (let i = 0; i < s.length; i++) {
     if (s[i] == "i") {
       let a = 0;
-      let b = ans.length-1;
+      let b = ans.length - 1;
       while (a < b) {
         let temp = ans[a];
         ans[a] = ans[b];
@@ -1214,4 +1214,61 @@ var finalString = function (s) {
   }
   return ans.join("");
 };
-console.log(finalString("string"));
+// console.log(finalString("string"));
+
+var smallestPalindrome = function (s) {
+  let m = Math.floor(s.length / 2);
+
+  let leftstr = s.slice(0, m).split("").sort().join("");
+  let rightstr = leftstr.split("").reverse().join("");
+  return leftstr + rightstr;
+};
+// console.log(smallestPalindrome("daccad"));
+
+var maxLevel = function (x, fastRate, slowRate, t) {
+  while (t > 0 && x < 100) {
+    if (x < 70 && t - fastRate >= 0) {
+      x++;
+      t -= fastRate;
+    } else if (x >= 70 && t - slowRate >= 0) {
+      x++;
+      t -= slowRate;
+    } else {
+      break;
+    }
+  }
+
+  return x;
+};
+// console.log(maxLevel(70, 2, 5, 12));
+
+var calculateScore = function (word, chars, limits) {
+  let map = {};
+  for (let i = 0; i < chars.length; i++) {
+    map[chars[i]] = limits[i];
+  }
+  let score = 0;
+  for (let i = 0; i < word.length; i++) {
+    if (map[word[i]] > 0) {
+      score++;
+      map[word[i]]--;
+    }
+  }
+  return score;
+};
+// console.log(calculateScore("aabbc", "abc", [2, 1, 3]));
+
+var peakValleyDifference = function (nums) {
+  let peakSum = 0;
+  let valleySum = 0;
+  for (let i = 1; i < nums.length - 1; i++) {
+    if (nums[i - 1] < nums[i] && nums[i + 1] < nums[i]) {
+      peakSum += nums[i];
+    }
+    if (nums[i - 1] > nums[i] && nums[i + 1] > nums[i]) {
+      valleySum += nums[i];
+    }
+  }
+  return peakSum - valleySum;
+};
+console.log(peakValleyDifference([1, 5, 2, 4, 1, 3, 0]));
