@@ -1271,4 +1271,84 @@ var peakValleyDifference = function (nums) {
   }
   return peakSum - valleySum;
 };
-console.log(peakValleyDifference([1, 5, 2, 4, 1, 3, 0]));
+// console.log(peakValleyDifference([1, 5, 2, 4, 1, 3, 0]));
+
+var subsets = function (nums) {
+  let result = [];
+  function backtrack(path, index) {
+    result.push([...path]);
+    for (let i = index; i < nums.length; i++) {
+      path.push(nums[i]);
+      backtrack(path, i + 1);
+      path.pop();
+    }
+  }
+  backtrack([], 0);
+  return result;
+};
+// console.log(subsets([1, 2, 3]));
+
+var combine = function (n, k) {
+  let result = [];
+  // let arr = [];
+  // for (let i = 0; i < n; i++) {
+  //   arr[i] = i + 1;
+  // }
+
+  // console.log(arr);
+
+  function backtrack(path, index) {
+    if (path.length == k) {
+      result.push([...path]);
+      return;
+    }
+    for (let i = index; i <= n; i++) {
+      path.push(i);
+      backtrack(path, i + 1);
+      path.pop();
+    }
+  }
+  backtrack([], 1);
+  return result;
+};
+// console.log(combine(4, 2));
+
+var permute = function (nums) {
+  let result = [];
+  function backtrack(path, index) {
+    if (path.length == nums.length) {
+      result.push([...path]);
+      return;
+    }
+    for (let i = 0; i < nums.length; i++) {
+      if (!path.includes(nums[i])) {
+        path.push(nums[i]);
+        backtrack(path, i);
+        path.pop();
+      }
+    }
+  }
+  backtrack([], 0);
+  return result;
+};
+// console.log(permute([1, 2, 3]));
+
+// console.log([[1],[1,2],[1,2,3]].includes([1]));
+
+var subsetsWithDup = function (nums) {
+  let result = [];
+  function backtrack(path, index) {
+    result.push([...path]);
+    for (let i = index; i < nums.length; i++) {
+      if (i>index && nums[i - 1] == nums[i]) continue
+        path.push(nums[i]);
+        backtrack(path, i + 1);
+        path.pop();
+      
+    }
+  }
+  backtrack([], 0);
+  return result;
+};
+console.log(subsetsWithDup([1, 2, 2]));
+
