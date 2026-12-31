@@ -1340,15 +1340,98 @@ var subsetsWithDup = function (nums) {
   function backtrack(path, index) {
     result.push([...path]);
     for (let i = index; i < nums.length; i++) {
-      if (i>index && nums[i - 1] == nums[i]) continue
-        path.push(nums[i]);
-        backtrack(path, i + 1);
-        path.pop();
-      
+      if (i > index && nums[i - 1] == nums[i]) continue;
+      path.push(nums[i]);
+      backtrack(path, i + 1);
+      path.pop();
     }
   }
   backtrack([], 0);
   return result;
 };
-console.log(subsetsWithDup([1, 2, 2]));
+// console.log(subsetsWithDup([1, 2, 2]));
 
+var combinationSum = function (candidates, target) {
+  const result = [];
+  function backtrack(remainingSum, path, index) {
+    if (remainingSum == 0) {
+      result.push([...path]);
+    } else if (remainingSum < 0) {
+      return;
+    }
+    for (let i = index; i < candidates.length; i++) {
+      path.push(candidates[i]);
+      backtrack(remainingSum - candidates[i], path, i);
+      path.pop();
+    }
+  }
+  backtrack(target, [], 0);
+  return result;
+};
+// console.log(combinationSum([2, 3, 6, 7], 7));
+
+var combinationSum2 = function (candidates, target) {
+  let result = [];
+  candidates.sort((a, b) => a - b);
+  console.log(candidates);
+
+  function backtrack(remainingSum, path, index) {
+    if (remainingSum == 0) {
+      result.push([...path]);
+    }
+    if (remainingSum < 0) {
+      return;
+    }
+
+    for (let i = index; i < candidates.length; i++) {
+      if (i > index && candidates[i - 1] === candidates[i]) continue;
+      path.push(candidates[i]);
+      backtrack(remainingSum - candidates[i], path, i + 1);
+      path.pop();
+    }
+  }
+  backtrack(target, [], 0);
+  return result;
+};
+// console.log(combinationSum2([10, 1, 2, 7, 6, 1, 5], 8));
+
+var combinationSum3 = function (k, n) {
+  let result = [];
+  function backtrack(remainingSum, path, index) {
+    if (remainingSum == 0 && path.length == k) {
+      result.push([...path]);
+    }
+    if (remainingSum < 0) {
+      return;
+    }
+    for (let i = index; i < 10; i++) {
+      path.push(i);
+      backtrack(remainingSum - i, path, i + 1);
+      path.pop();
+    }
+  }
+  backtrack(n, [], 1);
+  return result;
+};
+
+// console.log(combinationSum3(3, 7));
+
+var permuteUnique = function (nums) {
+  let result = [];
+  function backtrack(path, index) {
+    console.log(path);
+    
+    if (path.length == nums.length) {
+      result.push([...path]);
+    }
+    for (let i = 0; i < nums.length; i++) {
+      if (path.includes(nums[i])) continue;
+      path.push(nums[i]);
+      backtrack(path, i);
+      path.pop();
+    }
+  }
+  backtrack([], 0);
+  return result;
+};
+console.log(permuteUnique([1, 1, 2]));
