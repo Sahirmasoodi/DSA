@@ -1418,20 +1418,82 @@ var combinationSum3 = function (k, n) {
 
 var permuteUnique = function (nums) {
   let result = [];
-  function backtrack(path, index) {
-    console.log(path);
-    
+  function backtrack(path, choices) {
     if (path.length == nums.length) {
       result.push([...path]);
     }
-    for (let i = 0; i < nums.length; i++) {
-      if (path.includes(nums[i])) continue;
-      path.push(nums[i]);
-      backtrack(path, i);
+    for (let i = 0; i < choices.length; i++) {
+      if (choices[i] == choices[i - 1]) continue;
+      path.push(choices[i]);
+      backtrack(path, [...choices.slice(0, i), ...choices.slice(i + 1)]);
+      path.pop();
+    }
+  }
+  backtrack([], nums);
+  return result;
+};
+// console.log(permuteUnique([1, 1, 2]));
+
+var letterCombinations = function (digits) {
+  let map = {
+    2: "abc",
+    3: "def",
+    4: "ghi",
+    5: "jkl",
+    6: "mno",
+    7: "pqrs",
+    8: "tuv",
+    9: "wxyz",
+  };
+
+  let result = [];
+  function backtrack(path, index) {
+    if (index == digits.length) {
+      let x = [...path];
+      result.push(x.join(""));
+      return;
+    }
+    let choices = map[digits[index]];
+    for (let i = 0; i < choices.length; i++) {
+      path.push(choices[i]);
+      backtrack(path, index + 1);
       path.pop();
     }
   }
   backtrack([], 0);
   return result;
 };
-console.log(permuteUnique([1, 1, 2]));
+// console.log(letterCombinations("23"));
+
+var partition = function (s) {
+  let result = [];
+  function isPalindrome(str) {
+    let a = 0;
+    let b = str.length - 1;
+    while (a < b) {
+      if (str[a] == str[b]) {
+        a++;
+        b--;
+      } else {
+        return false;
+      }
+    }
+    return true;
+  }
+  function backtrack(path, remainingString) {
+    if (!remainingString) {
+      result.push([...path]);
+      return;
+    }
+    for (let i = 1; i <= remainingString.length; i++) {
+      let choices = remainingString.slice(0, i);
+      if (!isPalindrome(choices)) continue;
+      path.push(choices);
+      backtrack(path, remainingString.slice(i));
+      path.pop();
+    }
+  }
+  backtrack([], s);
+  return result;
+};
+console.log(partition("aab"));
